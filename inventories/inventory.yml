@@ -1,0 +1,45 @@
+# This file will contain the inventory of Cisco devices for Ansible to connect to.
+# The inventory is organized under the 'all' group, with a subgroup for Cisco devices.
+# Each device entry includes the host address, network OS, connection type, and ansible_user / password provided by the user by prompt.
+
+# the inventory starts here with the all group, which contains all hosts and groups.
+all:
+
+  # The children will define individual Cisco devices under the 'cisco_devices' group.
+  children:
+
+    # The 'cisco_devices' group is used to group all Cisco devices together for easier management and targeting in Ansible playbooks.
+    cisco_devices:
+
+      # Define the hosts under the 'cisco_devices' group.
+      hosts:
+
+        # Define the Catalyst 8K device.
+        cat8k:
+          # The IP address of the Catalyst 8K on-demand lab device.
+          # the catalyst 8k always on was not working and I don't have time to wait.
+          ansible_host: 10.10.20.48
+          ansible_network_os: cisco.ios.ios
+          ansible_connection: network_cli
+
+          # The ansible_user and ansible_password will be provided by the user at runtime.
+          ansible_user: "{{ device_user }}"
+          ansible_password: "{{ device_password }}"
+        
+        # Define the Catalyst 9K device.
+        cat9k:
+          ansible_host: devnetsandboxiosxec9k.cisco.com
+          ansible_network_os: cisco.ios.ios
+          ansible_connection: network_cli
+
+          # The ansible_user and ansible_password will be provided by the user at runtime.
+          ansible_user: "{{ device_user }}"
+          ansible_password: "{{ device_password }}"
+
+# End of inventory file.
+
+# A note about this inventory:
+# The inventory defines Cisco devices under the 'cisco_devices' group.
+# This means that you could add a vars: section under the 'cisco_devices' group to define variables that apply to all Cisco devices.
+# This was not done because the instructions seem to indicate that the ansible_host, network_os, and connection details should be defined per host rather than as group variables.
+# I thought I would clearly define why this choice was made, to avoid confusion for anyone reading the inventory file and thinking it can be done simpler.

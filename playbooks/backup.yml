@@ -1,0 +1,16 @@
+---
+# This playbook is used to trigger backups for Cisco devices defined in the inventory.
+# It targets the 'cisco_devices' group and uses the ios_config module to perform the backup.
+# The backup configuration will be stored locally in the app/data/backups/ container path.
+# The playbook assumes that the ansible_user and ansible_password are provided by an .env file
+# The inventory file will be specified by the app.py application when triggering the playbook.
+
+- name: Backup Cisco device configurations
+  hosts: cisco_devices
+  gather_facts: no
+  tasks:
+    - name: Backup running configuration
+      cisco.ios.ios_config:
+        backup: yes
+        backup_options:
+          filename: "app/data/backups/{{ inventory_hostname }}.cfg"
