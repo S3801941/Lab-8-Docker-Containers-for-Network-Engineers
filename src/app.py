@@ -1,17 +1,16 @@
-# Main application file for Lab 6 Reverse APIs and Event-Driven Automation
-# Here we will setup the FastAPI app and start defining the routes and event-driven logic.
-# To do that we will first import the necessary modules for the FastAPI application and logging
-# Then we will define the FastAPI app instance and start adding routes and event handlers.
-# The application will be set up with a shared token check for all POST endpoints and will have a centralized log(marker, **fields) function for consistent logging.
-# I will also use pydantic models for request payloads if needed.
-# When the server starts up it will log Server_STARTED and SECURITY_VALIDATION=TRUE or FALSE depending on if the shared token is valid or missing returning a 401 Unauthorized if invalid.
+# This is the application entry point for Lab 8. This will start the fastAPI server and define the necessary endpoints for reverse APIs and event-driven automation.
+# As you can see it is mostly the same as the lab 6 application except now it is using post requests for the endpoints.
+# On top of that I have added a new endpoint the backup/ansible post endpoint.
+# This endpoint will start the ansible backup process for network devices, specifically for the cat9k and cat8k series.
+# The backup will be triggered via a POST request to /backup/ansible and will require the shared token for authentication.
+# Once it recieves the post and it passses the shared token it will find the ansible template and execute the backup playbook for the specified network devices.
+# I will also have it indicate that the backups need to ber saved to data/backups/ directory.
+# It will also returen a JSON summary with the hostnames + filepaths of the backups after the process is complete.
+# I will have the entire processed logged so that I can track the progress and any issues that occur during the backup operation.
+# When everything is working you should see the logs BACKUP_CALLED and BACKUP_FILES_SAVED.
+# Every other endpoint will also be working if you wanted to use them as well.
 
-# Once all of the endpoints are made I will test the endpoints to ensure they are functioning correctly and the logs are being generated as expected.
-# From there I will create a data/summary.txt file to consolidate all the important information from the previous steps for an easy overview and reference.
-# Once the summary is created, I will review it to ensure all key information from the previous steps is accurately captured and then log TESTING_COMPLETE.
-# At that point, the lab will be considered complete and all key steps will have been documented and logged, and the log file will be ended with LAB6_END.
-# Now that We know what we are doing lets get started.
-
+# Import necessary modules and configure logging for the application
 from fastapi import FastAPI, Request, HTTPException
 import requests
 import getpass
@@ -22,11 +21,12 @@ import xml.etree.ElementTree as ET
 import os
 import secrets
 
+# Setting up logging for the application to log to Lab 8 log file and console.
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s - %(levelname)s - %(message)s",
     handlers=[
-        logging.FileHandler("logs/lab6.log"),
+        logging.FileHandler("logs/lab8.log"),
         logging.StreamHandler()
     ]
 )
@@ -40,7 +40,7 @@ def log(marker, **fields):
     return message
 
 # Initialize FastAPI application with a startup log
-app = FastAPI(title="Lab 6 Reverse APIs and Event Driven Automation", description="This FastAPI application demonstrates reverse APIs and event-driven automation for network devices.", version="1.0.0")
+app = FastAPI(title="Lab 8 Reverse APIs and Event Driven Automation", description="This FastAPI application demonstrates reverse APIs and event-driven automation for network devices.", version="1.0.0")
 
 # Configure shared token for secure communication for all POST requests
 # prior to this I ran the export SHARED_TOKEN=test-token command in the terminal
@@ -341,6 +341,11 @@ def backup_ansible(request: Request):
         log("SECURITY_VALIDATION=FAIL")
         raise HTTPException(status_code=401, detail="Invalid or missing token")
     log("SECURITY_VALIDATION=TRUE")
+
+    # Trigger the Ansible backup process for the network devices
+    log("BACKUP_CALLED")
+    
+
 
     payload = request.json()
     log(f"ANSIBLE_BACKUP_PAYLOAD={payload}")
