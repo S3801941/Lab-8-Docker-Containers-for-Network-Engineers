@@ -18,7 +18,7 @@ all:
         cat8k:
           # The IP address of the Catalyst 8K on-demand lab device.
           # the catalyst 8k always on was not working and I don't have time to wait.
-          ansible_host: 10.10.20.48
+          ansible_host: devnetsandboxiosxec8k.cisco.com
           ansible_network_os: cisco.ios.ios
           ansible_connection: network_cli
 
