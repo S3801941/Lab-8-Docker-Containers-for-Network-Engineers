@@ -33,9 +33,6 @@ RUN pip install --no-cache-dir -r requirements.txt \
     && ansible-galaxy collection install -r requirements.yml \
     && useradd --uid 1000 --user-group --create-home appuser
 
-# Log a message indicating that the Dockerfile build was successful
-RUN echo "DOCKERFILE_OK" > logs/lab8.log
-
 # Switch to the non-root user for running the application
 USER 1000:1000
 

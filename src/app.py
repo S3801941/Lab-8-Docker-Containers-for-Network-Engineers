@@ -345,12 +345,42 @@ def backup_ansible(request: Request):
     # Trigger the Ansible backup process for the network devices
     log("BACKUP_CALLED")
     
-
+    # Here you could trigger the actual Ansible playbook execution if needed
+    # For example:
+    import subprocess
+    subprocess.run(["ansible-playbook", "-i", "inventories/hosts", "playbooks/backup.yml"], check=True)
 
     payload = request.json()
     log(f"ANSIBLE_BACKUP_PAYLOAD={payload}")
 
     return {"status": "success", "payload": payload}
+
+# This endpoint with be a healthcheck to make sure anyone connecting to this web app is connected to a healthy instance
+# It will respond with a status indicating the health of the application.
+@app.post("/health")
+def health_check(request: Request):
+    log("WEBHOOK_RECEIVED=/health")
+
+
+    # first check the security token
+    token = requests.request.headers.get("X-Webhook-Token")
+    if not token or token != SHARED_TOKEN:
+        log("SECURITY_VALIDATION=FAIL")
+        raise HTTPException(status_code=401, detail="Invalid or missing token")
+    log("SECURITY_VALIDATION=TRUE")
+
+    # After checking the security token, we can respond with the health status
+    # This heath statuse will include a http status code and a message indicating the health of the application.
+    # If it is not healthy, it should return an appropriate status and message.
+
+    log("HEALTH_CHECK_RECEIVED")
+    if request.method != "POST":
+        log("INVALID_METHOD")
+        raise HTTPException(status_code=405, detail="Method not allowed")
+    
+    return {"status": "healthy"}
+
+
 
 # Configure shutdown event to log testing completion
 @app.on_event("shutdown")

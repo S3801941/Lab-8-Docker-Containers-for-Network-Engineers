@@ -1,2 +1,3 @@
-cisco.ios
-ansible.netcommon
+collections:
+  - name: cisco.ios
+  - name: ansible.netcommon
