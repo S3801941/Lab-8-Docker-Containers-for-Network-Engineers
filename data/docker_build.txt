@@ -1,0 +1,243 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.81kB 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 0.6s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B 0.0s done
+#3 DONE 0.0s
+
+#4 [1/9] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#4 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 18.75kB 0.1s done
+#5 DONE 0.1s
+
+#6 [2/9] RUN apt-get update && apt-get install -y --no-install-recommends     curl     openssh-client     sshpass     git     && rm -rf /var/lib/apt/lists/*
+#6 CACHED
+
+#7 [3/9] WORKDIR /app
+#7 CACHED
+
+#8 [4/9] COPY src/ /app/src/
+#8 DONE 0.0s
+
+#9 [5/9] COPY playbooks/ /app/playbooks/
+#9 DONE 0.0s
+
+#10 [6/9] COPY inventories/ /app/inventories/
+#10 DONE 0.0s
+
+#11 [7/9] COPY requirements.txt requirements.yml /app/
+#11 DONE 0.0s
+
+#12 [8/9] COPY --chown=1000:1000 logs/ /app/logs/
+#12 DONE 0.0s
+
+#13 [9/9] RUN pip install --no-cache-dir -r requirements.txt     && ansible-galaxy collection install -r requirements.yml     && useradd --uid 1000 --user-group --create-home appuser
+#13 1.885 Collecting annotated-doc==0.0.7 (from -r requirements.txt (line 1))
+#13 1.994   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#13 2.023 Collecting annotated-types==0.8.0 (from -r requirements.txt (line 2))
+#13 2.039   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#13 2.089 Collecting anyio==4.16.0 (from -r requirements.txt (line 3))
+#13 2.104   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#13 2.141 Collecting click==8.5.1 (from -r requirements.txt (line 4))
+#13 2.157   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#13 2.274 Collecting fastapi==0.168.0 (from -r requirements.txt (line 5))
+#13 2.287   Downloading fastapi-0.168.0-py3-none-any.whl.metadata (27 kB)
+#13 2.325 Collecting gitdb==4.0.12 (from -r requirements.txt (line 6))
+#13 2.341   Downloading gitdb-4.0.12-py3-none-any.whl.metadata (1.2 kB)
+#13 2.408 Collecting GitPython==3.1.50 (from -r requirements.txt (line 7))
+#13 2.426   Downloading gitpython-3.1.50-py3-none-any.whl.metadata (14 kB)
+#13 2.464 Collecting h11==0.16.0 (from -r requirements.txt (line 8))
+#13 2.479   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#13 2.513 Collecting idna==3.22 (from -r requirements.txt (line 9))
+#13 2.530   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+#13 2.593 Collecting opentelemetry-api==1.46.1 (from -r requirements.txt (line 10))
+#13 2.608   Downloading opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+#13 2.658 Collecting packaging==26.3 (from -r requirements.txt (line 11))
+#13 2.680   Downloading packaging-26.3-py3-none-any.whl.metadata (3.5 kB)
+#13 2.866 Collecting pydantic==2.14.4 (from -r requirements.txt (line 12))
+#13 2.881   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#13 2.899      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 144.0/144.0 kB 9.5 MB/s eta 0:00:00
+#13 3.826 Collecting pydantic_core==2.50.5 (from -r requirements.txt (line 13))
+#13 3.842   Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+#13 3.882 Collecting smmap==5.0.3 (from -r requirements.txt (line 14))
+#13 3.896   Downloading smmap-5.0.3-py3-none-any.whl.metadata (4.6 kB)
+#13 3.951 Collecting starlette==1.10.0 (from -r requirements.txt (line 15))
+#13 3.965   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#13 3.988 Collecting typing-inspection==0.4.5 (from -r requirements.txt (line 16))
+#13 4.003   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#13 4.036 Collecting typing_extensions==4.16.0 (from -r requirements.txt (line 17))
+#13 4.050   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#13 4.162 Collecting uvicorn==0.56.0 (from -r requirements.txt (line 18))
+#13 4.180   Downloading uvicorn-0.56.0-py3-none-any.whl.metadata (6.8 kB)
+#13 4.247 Collecting bcrypt==5.1.0 (from -r requirements.txt (line 22))
+#13 4.259   Downloading bcrypt-5.1.0-cp39-abi3-manylinux_2_34_x86_64.whl.metadata (6.2 kB)
+#13 4.295 Collecting certifi==2026.11.20 (from -r requirements.txt (line 23))
+#13 4.309   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#13 4.444 Collecting cffi==2.1.1 (from -r requirements.txt (line 24))
+#13 4.459   Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+#13 4.633 Collecting charset-normalizer==3.5.3 (from -r requirements.txt (line 25))
+#13 4.646   Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+#13 4.652      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.3/43.3 kB 16.3 MB/s eta 0:00:00
+#13 5.015 Collecting cryptography==51.0.1 (from -r requirements.txt (line 27))
+#13 5.029   Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+#13 5.061 Collecting invoke==3.0.3 (from -r requirements.txt (line 33))
+#13 5.075   Downloading invoke-3.0.3-py3-none-any.whl.metadata (3.2 kB)
+#13 5.105 Collecting markdown-it-py==4.3.0 (from -r requirements.txt (line 34))
+#13 5.121   Downloading markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+#13 5.144 Collecting mdurl==0.1.2 (from -r requirements.txt (line 35))
+#13 5.159   Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+#13 5.188 Collecting netmiko==4.8.0 (from -r requirements.txt (line 36))
+#13 5.201   Downloading netmiko-4.8.0-py3-none-any.whl.metadata (8.4 kB)
+#13 5.239 Collecting ntc_templates==9.4.1 (from -r requirements.txt (line 37))
+#13 5.257   Downloading ntc_templates-9.4.1-py3-none-any.whl.metadata (4.2 kB)
+#13 5.299 Collecting paramiko==5.1.0 (from -r requirements.txt (line 40))
+#13 5.312   Downloading paramiko-5.1.0-py3-none-any.whl.metadata (3.8 kB)
+#13 5.336 Collecting pycparser==3.12 (from -r requirements.txt (line 41))
+#13 5.350   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+#13 5.388 Collecting Pygments==2.21.0 (from -r requirements.txt (line 44))
+#13 5.404   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+#13 5.441 Collecting PyNaCl==1.6.2 (from -r requirements.txt (line 45))
+#13 5.469   Downloading pynacl-1.6.2-cp38-abi3-manylinux_2_34_x86_64.whl.metadata (10.0 kB)
+#13 5.516 Collecting pyserial==3.5 (from -r requirements.txt (line 46))
+#13 5.530   Downloading pyserial-3.5-py2.py3-none-any.whl.metadata (1.6 kB)
+#13 5.586 Collecting PyYAML==6.0.4 (from -r requirements.txt (line 47))
+#13 5.599   Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+#13 5.666 Collecting requests==2.34.2 (from -r requirements.txt (line 48))
+#13 5.680   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+#13 5.758 Collecting rich==15.0.0 (from -r requirements.txt (line 49))
+#13 5.772   Downloading rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+#13 5.807 Collecting scp==0.16.2 (from -r requirements.txt (line 50))
+#13 5.822   Downloading scp-0.16.2-py2.py3-none-any.whl.metadata (4.6 kB)
+#13 5.848 Collecting textfsm==2.1.2 (from -r requirements.txt (line 53))
+#13 5.865   Downloading textfsm-2.1.2-py2.py3-none-any.whl.metadata (2.7 kB)
+#13 5.919 Collecting urllib3==2.8.0 (from -r requirements.txt (line 56))
+#13 5.933   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+#13 6.023 Collecting ansible==12.3.0 (from -r requirements.txt (line 60))
+#13 6.036   Downloading ansible-12.3.0-py3-none-any.whl.metadata (8.1 kB)
+#13 6.145 Collecting ansible-core==2.19.15 (from -r requirements.txt (line 61))
+#13 6.162   Downloading ansible_core-2.19.15-py3-none-any.whl.metadata (7.7 kB)
+#13 6.201 Collecting docker==7.2.0 (from -r requirements.txt (line 69))
+#13 6.217   Downloading docker-7.2.0-py3-none-any.whl.metadata (3.8 kB)
+#13 6.247 Collecting Jinja2==3.1.6 (from -r requirements.txt (line 76))
+#13 6.262   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#13 6.414 Collecting MarkupSafe==3.0.4 (from -r requirements.txt (line 78))
+#13 6.432   Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#13 6.460 Collecting resolvelib==1.2.1 (from -r requirements.txt (line 93))
+#13 6.479   Downloading resolvelib-1.2.1-py3-none-any.whl.metadata (3.7 kB)
+#13 6.968 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#13 6.986 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#13 7.001 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#13 7.012    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 15.7 MB/s eta 0:00:00
+#13 7.031 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#13 7.045    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 11.1 MB/s eta 0:00:00
+#13 7.060 Downloading fastapi-0.168.0-py3-none-any.whl (162 kB)
+#13 7.078    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 162.0/162.0 kB 10.9 MB/s eta 0:00:00
+#13 7.093 Downloading gitdb-4.0.12-py3-none-any.whl (62 kB)
+#13 7.106    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.8/62.8 kB 5.1 MB/s eta 0:00:00
+#13 7.126 Downloading gitpython-3.1.50-py3-none-any.whl (212 kB)
+#13 7.142    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 212.5/212.5 kB 16.0 MB/s eta 0:00:00
+#13 7.163 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#13 7.189 Downloading idna-3.22-py3-none-any.whl (70 kB)
+#13 7.200    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 70.7/70.7 kB 10.4 MB/s eta 0:00:00
+#13 7.217 Downloading opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+#13 7.236    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 65.4/65.4 kB 3.8 MB/s eta 0:00:00
+#13 7.252 Downloading packaging-26.3-py3-none-any.whl (129 kB)
+#13 7.272    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 130.0/130.0 kB 7.6 MB/s eta 0:00:00
+#13 7.289 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#13 7.319    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 494.9/494.9 kB 17.3 MB/s eta 0:00:00
+#13 7.334 Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#13 7.491    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 14.5 MB/s eta 0:00:00
+#13 7.507 Downloading smmap-5.0.3-py3-none-any.whl (24 kB)
+#13 7.521 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#13 7.526    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.6/80.6 kB 22.7 MB/s eta 0:00:00
+#13 7.547 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#13 7.575 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#13 7.592    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 3.7 MB/s eta 0:00:00
+#13 7.606 Downloading uvicorn-0.56.0-py3-none-any.whl (88 kB)
+#13 7.626    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 88.6/88.6 kB 6.3 MB/s eta 0:00:00
+#13 7.641 Downloading bcrypt-5.1.0-cp39-abi3-manylinux_2_34_x86_64.whl (265 kB)
+#13 7.657    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 265.3/265.3 kB 18.7 MB/s eta 0:00:00
+#13 7.677 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#13 7.714    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 4.9 MB/s eta 0:00:00
+#13 7.733 Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (217 kB)
+#13 7.758    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 217.8/217.8 kB 9.4 MB/s eta 0:00:00
+#13 7.770 Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+#13 7.790    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 263.4/263.4 kB 14.2 MB/s eta 0:00:00
+#13 7.804 Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+#13 8.087    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 17.6 MB/s eta 0:00:00
+#13 8.105 Downloading invoke-3.0.3-py3-none-any.whl (160 kB)
+#13 8.131    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 161.0/161.0 kB 6.9 MB/s eta 0:00:00
+#13 8.147 Downloading markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+#13 8.171    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 97.0/97.0 kB 4.7 MB/s eta 0:00:00
+#13 8.185 Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+#13 8.203 Downloading netmiko-4.8.0-py3-none-any.whl (294 kB)
+#13 8.255    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 294.7/294.7 kB 7.4 MB/s eta 0:00:00
+#13 8.269 Downloading ntc_templates-9.4.1-py3-none-any.whl (654 kB)
+#13 8.309    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 654.2/654.2 kB 17.1 MB/s eta 0:00:00
+#13 8.322 Downloading paramiko-5.1.0-py3-none-any.whl (211 kB)
+#13 8.341    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 211.6/211.6 kB 13.1 MB/s eta 0:00:00
+#13 8.352 Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+#13 8.357    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.6/62.6 kB 19.7 MB/s eta 0:00:00
+#13 8.371 Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+#13 8.430    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 22.3 MB/s eta 0:00:00
+#13 8.448 Downloading pynacl-1.6.2-cp38-abi3-manylinux_2_34_x86_64.whl (1.4 MB)
+#13 8.520    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 20.3 MB/s eta 0:00:00
+#13 8.538 Downloading pyserial-3.5-py2.py3-none-any.whl (90 kB)
+#13 8.559    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 90.6/90.6 kB 5.2 MB/s eta 0:00:00
+#13 8.575 Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+#13 8.627    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 16.9 MB/s eta 0:00:00
+#13 8.644 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+#13 8.668    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.1/73.1 kB 5.1 MB/s eta 0:00:00
+#13 8.686 Downloading rich-15.0.0-py3-none-any.whl (310 kB)
+#13 8.713    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 310.7/310.7 kB 12.6 MB/s eta 0:00:00
+#13 8.732 Downloading scp-0.16.2-py2.py3-none-any.whl (9.0 kB)
+#13 8.754 Downloading textfsm-2.1.2-py2.py3-none-any.whl (44 kB)
+#13 8.780    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 44.6/44.6 kB 3.5 MB/s eta 0:00:00
+#13 8.797 Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+#13 8.811    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.7/135.7 kB 12.6 MB/s eta 0:00:00
+#13 8.829 Downloading ansible-12.3.0-py3-none-any.whl (54.4 MB)
+#13 13.07    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 54.4/54.4 MB 18.9 MB/s eta 0:00:00
+#13 13.08 Downloading ansible_core-2.19.15-py3-none-any.whl (2.4 MB)
+#13 13.22    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.4/2.4 MB 18.3 MB/s eta 0:00:00
+#13 13.23 Downloading docker-7.2.0-py3-none-any.whl (148 kB)
+#13 13.25    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 148.8/148.8 kB 7.7 MB/s eta 0:00:00
+#13 13.27 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#13 13.27    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 19.9 MB/s eta 0:00:00
+#13 13.29 Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#13 13.30 Downloading resolvelib-1.2.1-py3-none-any.whl (18 kB)
+#13 13.87 Installing collected packages: textfsm, pyserial, urllib3, typing_extensions, smmap, resolvelib, PyYAML, Pygments, pycparser, packaging, ntc_templates, mdurl, MarkupSafe, invoke, idna, h11, click, charset-normalizer, certifi, bcrypt, annotated-types, annotated-doc, uvicorn, typing-inspection, requests, pydantic_core, opentelemetry-api, markdown-it-py, Jinja2, gitdb, cffi, anyio, starlette, rich, PyNaCl, pydantic, GitPython, docker, cryptography, paramiko, fastapi, ansible-core, scp, ansible, netmiko
+#13 14.70   Attempting uninstall: packaging
+#13 14.71     Found existing installation: packaging 26.4
+#13 14.71     Uninstalling packaging-26.4:
+#13 14.72       Successfully uninstalled packaging-26.4
+#13 39.07 Successfully installed GitPython-3.1.50 Jinja2-3.1.6 MarkupSafe-3.0.4 PyNaCl-1.6.2 PyYAML-6.0.4 Pygments-2.21.0 annotated-doc-0.0.7 annotated-types-0.8.0 ansible-12.3.0 ansible-core-2.19.15 anyio-4.16.0 bcrypt-5.1.0 certifi-2026.11.20 cffi-2.1.1 charset-normalizer-3.5.3 click-8.5.1 cryptography-51.0.1 docker-7.2.0 fastapi-0.168.0 gitdb-4.0.12 h11-0.16.0 idna-3.22 invoke-3.0.3 markdown-it-py-4.3.0 mdurl-0.1.2 netmiko-4.8.0 ntc_templates-9.4.1 opentelemetry-api-1.46.1 packaging-26.3 paramiko-5.1.0 pycparser-3.12 pydantic-2.14.4 pydantic_core-2.50.5 pyserial-3.5 requests-2.34.2 resolvelib-1.2.1 rich-15.0.0 scp-0.16.2 smmap-5.0.3 starlette-1.10.0 textfsm-2.1.2 typing-inspection-0.4.5 typing_extensions-4.16.0 urllib3-2.8.0 uvicorn-0.56.0
+#13 39.07 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#13 39.21 
+#13 39.21 [notice] A new release of pip is available: 24.0 -> 26.3.1
+#13 39.21 [notice] To update, run: pip install --upgrade pip
+#13 40.16 /usr/local/lib/python3.11/site-packages/ansible/_internal/_ssh/_ssh_agent.py:18: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+#13 40.16   from cryptography.hazmat.primitives.asymmetric.dsa import (
+#13 40.38 Starting galaxy collection install process
+#13 40.38 Nothing to do. All requested collections are already installed. If you want to reinstall them, consider using `--force`.
+#13 DONE 40.7s
+
+#14 exporting to image
+#14 exporting layers
+#14 exporting layers 19.8s done
+#14 exporting manifest sha256:191d99768e795887bb5d4b79df881da9ee4f122ea95cd3a656870290c5cd852a 0.0s done
+#14 exporting config sha256:4666490524c1515ce206d2a055b63046d8a623d7a8381fa6d9a95cbeba0d21b1 0.0s done
+#14 exporting attestation manifest sha256:fa0fc2b3fe0f15878a68ee7feb665e7281be38b0921b6fafa16fb40a0036fe26 0.0s done
+#14 exporting manifest list sha256:36d1688de67f755c5403198a4ff3537cf9342377747fed97fd7205a0f302effd 0.0s done
+#14 naming to docker.io/library/sdn-fastapi-backup:lab8 done
+#14 unpacking to docker.io/library/sdn-fastapi-backup:lab8
+#14 unpacking to docker.io/library/sdn-fastapi-backup:lab8 16.3s done
+#14 DONE 36.2s

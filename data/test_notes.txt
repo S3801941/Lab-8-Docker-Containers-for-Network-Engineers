@@ -1,0 +1,20 @@
+##########################################################
+Testing the Health Webhook
+##########################################################
+
+vscode ➜ /workspaces/Lab-8-Docker-Containers-for-Network-Engineers (main) $ curl -X POST http://localhost:8000/health -H "X-Webhook-Token: test-token"
+{"status":"healthy"}
+
+##########################################################
+Testing the joke Webhook
+##########################################################
+
+vscode ➜ /workspaces/Lab-8-Docker-Containers-for-Network-Engineers (main) $ curl -X POST http://localhost:8000/joke -H "X-Webhook-Token: test-token"
+{"joke":"When is a door not a door? When it's ajar."}
+
+##########################################################
+Testing the card/draw Webhook
+##########################################################
+
+vscode ➜ /workspaces/Lab-8-Docker-Containers-for-Network-Engineers (main) $ curl -X POST http://localhost:8000/card/draw -H "X-Webhook-Token: test-token"
+{"card":{"code":"QS","value":"QUEEN","suit":"SPADES"}}

@@ -26,7 +26,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 WORKDIR /app
 
 # Copy the application files into the container
-COPY src/ playbooks/ inventories/ requirements.txt requirements.yml logs/ /app/
+COPY src/ /app/src/
+COPY playbooks/ /app/playbooks/
+COPY inventories/ /app/inventories/
+COPY requirements.txt requirements.yml /app/
+COPY --chown=1000:1000 logs/ /app/logs/
 
 # Install dependencies and create a non-root user to run the container
 RUN pip install --no-cache-dir -r requirements.txt \

@@ -348,7 +348,7 @@ def backup_ansible(request: Request):
     # Here you could trigger the actual Ansible playbook execution if needed
     # For example:
     import subprocess
-    subprocess.run(["ansible-playbook", "-i", "inventories/hosts", "playbooks/backup.yml"], check=True)
+    subprocess.run(["ansible-playbook", "-i", "inventories/inventory.yml", "playbooks/backup.yml"], check=True)
 
     payload = request.json()
     log(f"ANSIBLE_BACKUP_PAYLOAD={payload}")
@@ -363,7 +363,7 @@ def health_check(request: Request):
 
 
     # first check the security token
-    token = requests.request.headers.get("X-Webhook-Token")
+    token = request.headers.get("X-Webhook-Token")
     if not token or token != SHARED_TOKEN:
         log("SECURITY_VALIDATION=FAIL")
         raise HTTPException(status_code=401, detail="Invalid or missing token")
