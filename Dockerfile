@@ -13,7 +13,10 @@
 FROM python:3.11-slim
 
 # Install system dependencies required for Ansible and SSH
-RUN apt-get update && apt-get install -y \
+# Keep the base image's current security updates; pinning needs a Debian apt snapshot.
+# hadolint ignore=DL3008
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
     openssh-client \
     sshpass \
     git \
@@ -23,27 +26,25 @@ RUN apt-get update && apt-get install -y \
 WORKDIR /app
 
 # Copy the application files into the container
-COPY src/ playbooks/ inventories/ requirements.yml logs/ /app/
+COPY src/ playbooks/ inventories/ requirements.txt requirements.yml logs/ /app/
 
-# Install Python dependencies from requirements.txt
-RUN pip install --no-cache-dir -r requirements.txt
+# Install dependencies and create a non-root user to run the container
+RUN pip install --no-cache-dir -r requirements.txt \
+    && ansible-galaxy collection install -r requirements.yml \
+    && useradd --uid 1000 --user-group --create-home appuser
 
-# Install Ansible collections from requirements.yml
-RUN ansible-galaxy collection install -r requirements.yml
+# Log a message indicating that the Dockerfile build was successful
+RUN echo "DOCKERFILE_OK" > logs/lab8.log
 
-# Create a non-root user to run the container
-RUN useradd -m appuser
-USER appuser
+# Switch to the non-root user for running the application
+USER 1000:1000
 
 # Expose port 8000 for the application
 EXPOSE 8000
 
 # Configure a health check for the application
 HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
-  CMD curl -f http://localhost:8000/health || exit 1
+  CMD ["curl", "-f", "http://localhost:8000/health"]
 
 # Set the default command to start the application
 CMD ["uvicorn", "src.app:app", "--host", "0.0.0.0", "--port", "8000"]
-
-# Log a message indicating that the Dockerfile build was successful
-RUN echo "DOCKERFILE_OK" > logs/lab8.log
