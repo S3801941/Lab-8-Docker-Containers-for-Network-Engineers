@@ -13,4 +13,5 @@
       cisco.ios.ios_config:
         backup: yes
         backup_options:
-          filename: "app/data/backups/{{ inventory_hostname }}.cfg"
+          dir_path: "/app/data/backups/"
+          filename: "{{ inventory_hostname }}.cfg"

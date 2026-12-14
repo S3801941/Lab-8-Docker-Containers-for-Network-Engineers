@@ -23,18 +23,18 @@ all:
           ansible_connection: network_cli
 
           # The ansible_user and ansible_password will be provided by the user at runtime.
-          ansible_user: "{{ device_user }}"
-          ansible_password: "{{ device_password }}"
+          ansible_user: "{{ lookup('ansible.builtin.env', 'ANSIBLE_USER') }}"
+          ansible_password: "{{ lookup('ansible.builtin.env', 'ANSIBLE_PASSWORD') }}"
         
         # Define the Catalyst 9K device.
         cat9k:
-          ansible_host: devnetsandboxiosxec9k.cisco.com
+          ansible_host: 10.10.20.181
           ansible_network_os: cisco.ios.ios
           ansible_connection: network_cli
 
           # The ansible_user and ansible_password will be provided by the user at runtime.
-          ansible_user: "{{ device_user }}"
-          ansible_password: "{{ device_password }}"
+          ansible_user: "{{ lookup('ansible.builtin.env', 'ANSIBLE_USER') }}"
+          ansible_password: "{{ lookup('ansible.builtin.env', 'ANSIBLE_PASSWORD') }}"
 
 # End of inventory file.
 
